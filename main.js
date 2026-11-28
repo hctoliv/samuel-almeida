@@ -218,6 +218,22 @@
     direct(`Oi, Samuel! Fiz o raio-x do negócio no seu site:\n${linhas}\n${fim} Quero conversar.`);
   });
 
+  /* ---------- rodapé: nome saindo do desfoque ---------- */
+  const gig = $('.gig');
+  if (gig) {
+    let k = 0;
+    gig.innerHTML = [...gig.textContent].map(ch => ch === ' ' ? '<span class="esp"></span>' : `<span class="gl" style="--i:${k++}">${ch}</span>`).join('');
+    if ('IntersectionObserver' in window && !reduce) {
+      const iog = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        gig.classList.add('in');
+        setTimeout(() => gig.classList.add('respira'), 1100 + k * 70);
+        iog.disconnect();
+      }, { threshold: .4 });
+      iog.observe(gig);
+    } else gig.classList.add('in');
+  }
+
   /* ---------- um único loop de scroll ---------- */
   let sy0 = -1, t0 = performance.now();
   const loop = (t) => {
